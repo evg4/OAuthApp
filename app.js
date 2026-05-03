@@ -8,17 +8,10 @@ const GitHubStrategy = require("passport-github2").Strategy;
 
 const app = express();
 
-/*
- * Variable Declarations
- */
-
 const PORT = 3000;
 const GITHUB_CLIENT_ID = process.env.GITHUB_CLIENT_ID;
 const GITHUB_CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET;
 
-/*
- * Passport Configurations
- */
 passport.use(
   new GitHubStrategy(
     {
@@ -39,10 +32,6 @@ passport.deserializeUser((user, done) => {
   done(null, user);
 });
 
-/*
- *  Express Project Setup
- */
-
 app.set("views", __dirname + "/views");
 app.set("view engine", "ejs");
 app.use(partials());
@@ -53,10 +42,6 @@ app.use(
 );
 app.use(passport.initialize());
 app.use(passport.session());
-
-/*
- * Routes
- */
 
 app.get("/", (req, res) => {
   res.render("index", { user: req.user });
@@ -85,15 +70,8 @@ app.get(
   }),
 );
 
-/*
- * Listener
- */
-
 app.listen(PORT, () => console.log(`Listening on ${PORT}`));
 
-/*
- * ensureAuthenticated Callback Function
- */
 function ensureAuthenticated(req, res, next) {
   if (req.isAuthenticated()) {
     return next()
